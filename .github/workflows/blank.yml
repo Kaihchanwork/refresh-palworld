@@ -1,0 +1,22 @@
+name: Hourly API Call
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  call-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send request
+        run: |
+          curl -X POST "https://api.stmzuhao.cn/base/api/GameAppkey/Renewed" \
+            -H "Accept: application/json, text/plain, */*" \
+            -H "Authorization: 3CFE5328-948F-4869-BFDE-7F9A32923759" \
+            -H "Content-Type: application/json" \
+            -H "Device: client" \
+            -H "Origin: https://www.stmzuhao.cn" \
+            -H "Referer: https://www.stmzuhao.cn/" \
+            -H "User-Agent: Mozilla/5.0" \
+            --data '{"appKeyUserId":841742}'
