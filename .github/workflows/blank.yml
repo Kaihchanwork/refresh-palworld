@@ -9,6 +9,8 @@ jobs:
   call-api:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
       - name: Send request
         run: |
           curl -X POST "https://api.stmzuhao.cn/base/api/GameAppkey/Renewed" \
