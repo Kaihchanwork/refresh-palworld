@@ -11,14 +11,32 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Send request
+
+      - name: Send request with retry
+        shell: bash
         run: |
-          curl -X POST "https://api.stmzuhao.cn/base/api/GameAppkey/Renewed" \
-            -H "Accept: application/json, text/plain, */*" \
-            -H "Authorization: 3CFE5328-948F-4869-BFDE-7F9A32923759" \
-            -H "Content-Type: application/json" \
-            -H "Device: client" \
-            -H "Origin: https://www.stmzuhao.cn" \
-            -H "Referer: https://www.stmzuhao.cn/" \
-            -H "User-Agent: Mozilla/5.0" \
-            --data '{"appKeyUserId":841742}'
+          max_attempts=3
+          attempt=1
+          until [ "$attempt" -gt "$max_attempts" ]; do
+            code=$(curl -sS -o /tmp/api_response.json -w "%{http_code}" -X POST "https://api.stmzuhao.cn/base/api/GameAppkey/Renewed" \
+              -H "Accept: application/json, text/plain, */*" \
+              -H "Authorization: 3CFE5328-948F-4869-BFDE-7F9A32923759" \
+              -H "Content-Type: application/json" \
+              -H "Device: client" \
+              -H "Origin: https://www.stmzuhao.cn" \
+              -H "Referer: https://www.stmzuhao.cn/" \
+              -H "User-Agent: Mozilla/5.0" \
+              --data '{"appKeyUserId":841742}' || true)
+
+            if [ "$code" = "200" ]; then
+              cat /tmp/api_response.json
+              exit 0
+            fi
+
+            echo "Attempt $attempt failed with HTTP $code"
+            attempt=$((attempt + 1))
+            sleep 10
+          done
+
+          echo "Request failed after $max_attempts attempts"
+          exit 1
