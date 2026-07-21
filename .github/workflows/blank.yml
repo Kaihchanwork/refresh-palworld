@@ -26,7 +26,7 @@ jobs:
               -H "Origin: https://www.stmzuhao.cn" \
               -H "Referer: https://www.stmzuhao.cn/" \
               -H "User-Agent: Mozilla/5.0" \
-              --data '{"appKeyUserId":858051}' || true)
+              --data '{"appKeyUserId":860190}' || true)
 
             if [ "$code" = "200" ]; then
               cat /tmp/api_response.json
